@@ -4,7 +4,7 @@ import streamlit as st
 
 # --- Konfiguration -----------------------------------------------------------
 MLFLOW_TRACKING_URI = "sqlite:///mlflow.db"
-RUN_ID = "cd828592566e43aab978307ea67d9dc0"
+RUN_ID = "<Input your run ID here>"  # Run-ID aus MLflow-Logs
 MODEL_NAME = "model"  # Artifact-Name aus log_model im Notebook
 
 SCALE = {
@@ -73,6 +73,10 @@ st.write(
 )
 
 with st.spinner("Loading model..."):
+    if RUN_ID.startswith("<"):
+        st.error("Set `RUN_ID` in app.py to the run ID of your champion model.")
+        st.stop()
+
     # model = mlflow.sklearn.load_model(f"runs:/{RUN_ID}/model")
     try:
         model = load_model()
